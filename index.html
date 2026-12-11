@@ -1,24 +1,53 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <title>Meu primeiro site</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090914">
+<title>NEXUS GAMES — Sua próxima aventura começa aqui</title>
+<style>
+:root{--bg:#090914;--panel:#121326;--panel2:#191b34;--text:#f5f5ff;--muted:#a5a6c4;--purple:#8b5cf6;--blue:#38bdf8;--line:#292b49}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#252052 0,transparent 32%),var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#090914eF;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{max-width:1180px;margin:auto;padding:16px 22px;display:flex;align-items:center;gap:24px}.logo{font-size:22px;font-weight:950;letter-spacing:1px;white-space:nowrap}.logo span{color:var(--purple)}nav{display:flex;gap:18px;margin-left:auto}nav a{color:var(--muted);text-decoration:none;font-size:14px}nav a:hover{color:white}.cart{border:1px solid #51428b;background:#211b3e;color:white;border-radius:12px;padding:10px 14px;cursor:pointer;font-weight:700}
+main{max-width:1180px;margin:auto;padding:28px 22px 70px}.hero{min-height:310px;border:1px solid #39305e;border-radius:24px;padding:36px;display:flex;align-items:center;overflow:hidden;position:relative;background:linear-gradient(105deg,#21153f 0%,#18254b 55%,#101327 100%)}.hero:after{content:"";position:absolute;width:360px;height:360px;border-radius:50%;right:7%;top:-80px;background:radial-gradient(circle,#8b5cf655,transparent 68%);filter:blur(4px)}.hero-copy{max-width:560px;position:relative;z-index:1}.eyebrow{color:#c4b5fd;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:800}.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.02;margin:12px 0}.hero p{color:#c3c5df;line-height:1.6;max-width:480px}.cta{display:inline-block;margin-top:12px;padding:13px 18px;border-radius:12px;background:linear-gradient(100deg,var(--purple),#5268e8);color:white;text-decoration:none;font-weight:800;box-shadow:0 10px 30px #6947d744}.hero-art{position:absolute;right:6%;font-size:130px;opacity:.8;filter:drop-shadow(0 12px 35px #0008)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 34px}.stat{background:#111225;border:1px solid var(--line);border-radius:15px;padding:15px}.stat b{display:block;font-size:18px}.stat small{color:var(--muted)}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:34px 0 16px}.section-head h2{margin:0;font-size:25px}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 20px}.tools input,.tools select{background:var(--panel);border:1px solid var(--line);border-radius:11px;color:white;padding:12px 14px;min-width:170px}.tools input{flex:1;min-width:220px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.game{background:linear-gradient(180deg,#17182d,#10111f);border:1px solid var(--line);border-radius:17px;overflow:hidden;transition:.2s}.game:hover{transform:translateY(-4px);border-color:#7961c8}.cover{height:145px;display:grid;place-items:center;font-size:62px;position:relative;background:linear-gradient(135deg,#30205a,#183b62)}.cover small{position:absolute;top:11px;left:11px;background:#090914cc;border:1px solid #ffffff25;border-radius:7px;padding:5px 8px;font-size:10px;font-weight:800}.info{padding:14px}.info h3{margin:0 0 5px;font-size:16px}.genre{color:var(--muted);font-size:12px}.price-row{display:flex;align-items:center;justify-content:space-between;margin-top:14px}.price{font-weight:900;font-size:17px}.old{font-size:11px;color:#9293ad;text-decoration:line-through;margin-left:5px}.add{background:#292047;border:1px solid #58458f;color:#ddd2ff;padding:8px 10px;border-radius:9px;cursor:pointer;font-weight:700}.add:hover{background:var(--purple);color:white}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:35px}.banner{margin-top:34px;padding:24px;border-radius:18px;border:1px solid #33476b;background:linear-gradient(100deg,#142747,#211842);display:flex;justify-content:space-between;align-items:center;gap:15px}.banner h3{margin:0 0 5px}.banner p{margin:0;color:#bdc6e1;font-size:13px}.banner span{font-size:34px}
+footer{border-top:1px solid var(--line);padding:25px 22px;text-align:center;color:var(--muted);font-size:12px}
+.drawer-bg{display:none;position:fixed;inset:0;background:#0009;z-index:9}.drawer{position:fixed;right:0;top:0;height:100%;width:min(390px,92vw);background:#111225;border-left:1px solid var(--line);padding:22px;overflow:auto}.drawer-bg.open{display:block}.drawer-head{display:flex;justify-content:space-between;align-items:center}.close{background:none;border:0;color:white;font-size:25px;cursor:pointer}.cart-item{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.cart-item small{display:block;color:var(--muted)}.remove{background:none;border:0;color:#fca5a5;cursor:pointer}.total{display:flex;justify-content:space-between;font-size:20px;font-weight:900;margin:20px 0}.checkout{width:100%;padding:13px;background:linear-gradient(100deg,var(--purple),#5268e8);border:0;border-radius:11px;color:white;font-weight:900;cursor:pointer}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.hero-art{right:2%;font-size:90px;opacity:.35}nav{display:none}}@media(max-width:480px){main{padding:18px 14px 50px}.nav{padding:14px}.hero{padding:25px 21px;min-height:280px}.stats{gap:7px}.stat{padding:11px}.stat b{font-size:15px}.stat small{font-size:10px}.grid{gap:10px}.cover{height:115px;font-size:48px}.info{padding:11px}.info h3{font-size:14px}.price{font-size:15px}.add{padding:7px;font-size:11px}.section-head h2{font-size:21px}}
+</style>
 </head>
 <body>
-
-    <h1>Meu primeiro site!</h1>
-
-    <h2>O que é Git e GitHub?</h2>
-
-    <p>
-        Git é um sistema que controla as
-        versões de um projeto.
-    </p>
-
-    <p>
-        GitHub é uma plataforma online
-        para compartilhar projetos.
-    </p>
-
-</body>
-</html>
+<header><div class="nav"><div class="logo">NEXUS<span>GAMES</span></div><nav><a href="#inicio">Início</a><a href="#catalogo">Jogos</a><a href="#ofertas">Ofertas</a></nav><button class="cart" onclick="openCart()">🛒 Carrinho <span id="count">0</span></button></div></header>
+<main id="inicio">
+<section class="hero"><div class="hero-copy"><div class="eyebrow">◆ O universo gamer em um só lugar</div><h1>SUA PRÓXIMA<br>AVENTURA COMEÇA AQUI.</h1><p>Descubra jogos incríveis, explore novos mundos e encontre sua próxima paixão gamer na NEXUS GAMES.</p><a class="cta" href="#catalogo">EXPLORAR JOGOS　↗️</a></div><div class="hero-art">🎮</div></section>
+<div class="stats"><div class="stat"><b>🎯 Grandes títulos</b><small>Jogos para todos os estilos</small></div><div class="stat"><b>⚡ Ofertas especiais</b><small>Preços demonstrativos</small></div><div class="stat"><b>🔒 Compra demonstrativa</b><small>Sem cobrança real</small></div></div>
+<section id="catalogo"><div class="section-head"><div><h2>Explore os jogos</h2><p>Encontre o jogo perfeito para sua próxima sessão.</p></div></div>
+<div class="tools"><input id="search" placeholder="🔎 Buscar jogo..." oninput="render()"><select id="category" onchange="render()"><option value="Todos">Todas as categorias</option><option>Ação</option><option>Aventura</option><option>Corrida</option><option>RPG</option></select><select id="sort" onchange="render()"><option value="featured">Em destaque</option><option value="low">Menor preço</option><option value="high">Maior preço</option></select></div><div class="grid" id="games"></div></section>
+<section id="ofertas" class="banner"><div><h3>🔥 Ofertas para sua próxima aventura</h3><p>Confira os títulos em destaque e adicione seus favoritos ao carrinho.</p></div><span>🏷️</span></section>
+</main><footer>© 2026 NEXUS GAMES · Projeto demonstrativo de loja gamer. Preços e produtos fictícios.</footer>
+<div class="drawer-bg" id="drawer" onclick="if(event.target===this)closeCart()"><div class="drawer"><div class="drawer-head"><h2>Seu carrinho</h2><button class="close" onclick="closeCart()">×</button></div><div id="items"></div><div class="total"><span>Total</span><span id="total">R$ 0,00</span></div><button class="checkout" onclick="checkout()">FINALIZAR (DEMO)</button><p style="color:#999bb8;font-size:11px;line-height:1.5">Demonstração: nenhuma compra ou pagamento real será realizado.</p></div></div>
+<script>
+const games=[
+ {id:1,name:"Cyberpunk 2077",cat:"RPG",price:89.90,old:199.90,tag:"-55%",emoji:"🌆",bg:"linear-gradient(135deg,#5a245b,#173c65)"},
+ {id:2,name:"Elden Ring",cat:"Aventura",price:129.90,old:249.90,tag:"DESTAQUE",emoji:"🐉",bg:"linear-gradient(135deg,#604321,#27213e)"},
+ {id:3,name:"Forza Horizon 5",cat:"Corrida",price:99.90,old:179.90,tag:"-44%",emoji:"🏎‍🟀",bg:"linear-gradient(135deg,#155b64,#244b82)"},
+ {id:4,name:"God of War",cat:"Ação",price:79.90,old:159.90,tag:"-50%",emoji:"⚔️",bg:"linear-gradient(135deg,#4d2d3c,#263b5d)"},
+ {id:5,name:"Minecraft",cat:"Aventura",price:59.90,old:89.90,tag:"POPULAR",emoji:"⛏️",bg:"linear-gradient(135deg,#38633c,#51462d)"},
+ {id:6,name:"Red Dead Redemption 2",cat:"Ação",price:74.90,old:199.90,tag:"-62%",emoji:"🤠",bg:"linear-gradient(135deg,#703b2c,#292c3b)"},
+ {id:7,name:"Hogwarts Legacy",cat:"RPG",price:89.90,old:229.90,tag:"-60%",emoji:"🪄",bg:"linear-gradient(135deg,#39356c,#6c4a35)"},
+ {id:8,name:"Need for Speed",cat:"Corrida",price:49.90,old:99.90,tag:"-50%",emoji:"🚘",bg:"linear-gradient(135deg,#713a24,#272d55)"}
+];
+let cart=[];
+const money=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+function render(){let q=document.getElementById("search").value.toLowerCase(),c=document.getElementById("category").value,s=document.getElementById("sort").value;let list=games.filter(g=>g.name.toLowerCase().includes(q)&&(c==="Todos"||g.cat===c));if(s==="low")list.sort((a,b)=>a.price-b.price);if(s==="high")list.sort((a,b)=>b.price-a.price);document.getElementById("games").innerHTML=list.length?list.map(g=><article class="game"><div class="cover" style="background:${g.bg}"><small>${g.tag}</small>${g.emoji}</div><div class="info"><h3>${g.name}</h3><div class="genre">${g.cat} · PC</div><div class="price-row"><div><span class="price">${money(g.price)}</span><span class="old">${money(g.old)}</span></div><button class="add" onclick="add(${g.id})">+ Adicionar</button></div></div></article>).join(""):'<div class="empty">Nenhum jogo encontrado. Tente outra busca.</div>'}
+function add(id){let found=cart.find(x=>x.id===id);if(found)found.qty++;else cart.push({id,qty:1});updateCart()}
+function updateCart(){document.getElementById("count").textContent=cart.reduce((s,x)=>s+x.qty,0);document.getElementById("items").innerHTML=cart.length?cart.map(x=>{let g=games.find(y=>y.id===x.id);return <div class="cart-item"><div><b>${g.name}</b><small>${x.qty} × ${money(g.price)}</small></div><div><b>${money(g.price*x.qty)}</b><br><button class="remove" onclick="removeItem(${g.id})">Remover</button></div></div>}).join(""):'<p style="color:#a5a6c4">Seu carrinho está vazio.</p>';document.getElementById("total").textContent=money(cart.reduce((s,x)=>s+games.find(g=>g.id===x.id).price*x.qty,0))}
+function removeItem(id){cart=cart.filter(x=>x.id!==id);updateCart()}
+function openCart(){document.getElementById("drawer").classList.add("open")}function closeCart(){document.getElementById("drawer").classList.remove("open")}
+function checkout(){alert("Esta é uma loja demonstrativa. Para vender de verdade, será necessário configurar estoque, pagamentos seguros e publicação do site.");}
+render();updateCart();
+</script></body></html>
